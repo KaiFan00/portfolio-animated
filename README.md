@@ -4,7 +4,7 @@ An interactive, walkable 3D portfolio — a small building you explore instead o
 
 This repo is the experimental sibling of [`KaiFan00/portfolio`](https://github.com/KaiFan00/portfolio). The original stays a fast, dependency-free static site; this one is where we build the game-like experience inspired by [koigeorgi.com](https://koigeorgi.com/).
 
-## What's here (Milestone 2)
+## What's here (Milestone 3)
 
 A working first-person prototype of a small four-room facility:
 
@@ -15,7 +15,9 @@ A working first-person prototype of a small four-room facility:
 - **Inspection**: aim at a screen and click, or press `1`–`9`, to open a detail panel with a link to the matching section of the plain portfolio. `←`/`→` browse, `Esc` closes.
 - **HUD**: location label, crosshair/target, top-down minimap with all rooms, player dot and facing, touch walk buttons on coarse pointers.
 - **Procedural Web Audio** room tone and UI blips (off by default, toggle in the top bar).
-- **Small details**: tab title changes when you leave (`The facility will wait`), `window.__pos` exposes player coordinates for debugging.
+- **Interactive artifact**: aim at the wireframe artifact on the archive pedestal and click to open a dedicated viewer (`src/viewer.js`) — drag to rotate, scroll to zoom, idle auto-rotation.
+- **Achievements** (`src/achievements.js`): toast popups for discovering rooms, inspecting exhibits, and recovering the artifact; unlocks persist in `localStorage`. Movement freezes while a panel/viewer is open.
+- **Small details**: tab title changes when you leave (`The facility will wait`), `window.__pos` / `__controls` / `__viewer` / `__achievements` expose state for debugging.
 - **Graceful fallback**: `?plain` or missing WebGL shows the same content as an accessible list.
 
 No build step, no npm install — Three.js r187 is vendored in `vendor/`, same as the original portfolio.
@@ -45,10 +47,9 @@ From inspecting the live source:
 
 ## Next milestones
 
-1. Rotatable object viewer on the archive artifact + small achievements / easter eggs.
-2. Seamless "door transitions" (e.g. opening the Experiments projector room).
-3. Project-specific pages inside the world instead of linking out to the plain site.
-4. Accessibility and performance pass (reduced motion, keyboard-only tour, mobile polish).
+1. Seamless "door transitions" (e.g. opening the Experiments projector room).
+2. Project-specific pages inside the world instead of linking out to the plain site.
+3. Accessibility and performance pass (reduced motion, keyboard-only tour, mobile polish).
 
 ## Relationship to the other repo
 

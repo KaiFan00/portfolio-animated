@@ -3,7 +3,8 @@ import { LAYOUT } from './data.js';
 
 const MAX_PITCH = Math.PI / 2.6;
 
-export function createControls({ camera, domElement, screenMeshes, onHover, onSelect, onLockChange }) {
+export function createControls({ camera, domElement, screenMeshes = [], interactives, onHover, onSelect, onLockChange }) {
+  const targets = interactives || screenMeshes;
   const { start, radius, speed, sprint, spaces, blockers } = LAYOUT;
   const pos = { x: start.x, z: start.z };
   let yaw = start.yaw;
@@ -48,8 +49,8 @@ export function createControls({ camera, domElement, screenMeshes, onHover, onSe
 
   function updateHover() {
     raycaster.setFromCamera(center, camera);
-    const hit = raycaster.intersectObjects(screenMeshes, false)[0];
-    const next = hit ? hit.object.userData.exhibit : null;
+    const hit = raycaster.intersectObjects(targets, false)[0];
+    const next = hit ? (hit.object.userData.exhibit || hit.object.userData.target) : null;
     if (next !== hovered) {
       hovered = next;
       onHover?.(hovered);

@@ -1,6 +1,6 @@
 import { EXHIBITS, LAYOUT } from './data.js';
 
-export function createHud(controls) {
+export function createHud(controls, { onPlace } = {}) {
   const $ = (s) => document.querySelector(s);
   const place = $('#place');
   const target = $('#target');
@@ -69,6 +69,9 @@ export function createHud(controls) {
       const [x, y] = toMap(ex.pos[0], ex.pos[2]);
       ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
     }
+    const [ax, ay] = toMap(-6, -4);
+    ctx.fillStyle = '#7ee8fa';
+    ctx.fillRect(ax - 2, ay - 2, 4, 4);
 
     const [px, py] = toMap(p.x, p.z);
     const a = -controls.yaw - Math.PI / 2;
@@ -82,6 +85,8 @@ export function createHud(controls) {
     ctx.fillRect(px - 2, py - 2, 4, 4);
   }
 
+  let lastPlaceId = null;
+
   function update() {
     const p = controls.position;
     // Where walkable rectangles overlap at doorways, prefer the more specific room.
@@ -89,8 +94,15 @@ export function createHud(controls) {
       .filter((s) => p.x >= s.x0 && p.x <= s.x1 && p.z >= s.z0 && p.z <= s.z1)
       .sort((a, b) => (a.x1 - a.x0) * (a.z1 - a.z0) - (b.x1 - b.x0) * (b.z1 - b.z0))[0];
     place.textContent = space ? space.name : 'THE FACILITY';
+    if (space && space.id !== lastPlaceId) {
+      const prev = lastPlaceId;
+      lastPlaceId = space.id;
+      if (prev) onPlace?.(space);
+    }
     const hov = controls.hovered;
-    target.textContent = hov ? `${hov.no} / ${hov.title}` : '';
+    target.textContent = hov
+      ? (hov.isArtifact ? '◆ / ARTIFACT — CLICK TO INSPECT' : `${hov.no} / ${hov.title}`)
+      : '';
     crosshair.classList.toggle('is-hot', Boolean(hov));
     drawMap();
   }

@@ -211,6 +211,7 @@ export function createWorld(canvas) {
     new THREE.MeshBasicMaterial({ color: '#7ee8fa', wireframe: true })
   );
   artifact.position.set(-6, 1.42, -4);
+  artifact.userData.target = { isArtifact: true, title: 'ARTIFACT', no: '◆' };
   scene.add(artifact);
 
   // Lab server rack
@@ -289,5 +290,5 @@ export function createWorld(canvas) {
     artifact.rotation.x += dt * 0.3;
   }
 
-  return { scene, camera, renderer, screenMeshes, resize, update };
+  return { scene, camera, renderer, screenMeshes, interactives: [...screenMeshes, artifact], resize, update };
 }

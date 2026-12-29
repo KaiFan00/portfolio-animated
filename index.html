@@ -33,7 +33,7 @@
     <div id="hud">
       <div class="hud-left">
         <div class="place-label"><span class="dot"></span><span id="place">THE CORRIDOR</span></div>
-        <p class="hint">WASD / SCROLL TO WALK · DRAG OR CLICK TO LOOK · 1–9 TO INSPECT</p>
+        <p class="hint">WASD / SCROLL TO WALK · DRAG TO LOOK · 1–9 TO INSPECT · ◆ IN THE ARCHIVE</p>
       </div>
       <div class="hud-right">
         <canvas id="map" width="132" height="88" aria-hidden="true"></canvas>
@@ -59,6 +59,22 @@
         </div>
       </div>
     </div>
+
+    <div id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+      <div class="viewer-card">
+        <div class="viewer-bar">
+          <span>ARCHIVE / ARTIFACT 01</span>
+          <button type="button" id="viewer-close" aria-label="Close viewer">✕</button>
+        </div>
+        <canvas id="viewer-gl" width="560" height="300" aria-label="Rotatable 3D artifact. Drag to turn it."></canvas>
+        <div class="viewer-foot">
+          <h2 id="viewer-title">THE ARTIFACT</h2>
+          <p>Recovered from the facility’s early experiments. DRAG TO TURN · SCROLL TO ZOOM · ESC TO CLOSE</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="toasts" aria-live="polite"></div>
 
     <!-- Shown when WebGL is unavailable, ?plain is set, or the 3D fails to start. -->
     <section id="fallback" hidden>
