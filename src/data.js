@@ -9,13 +9,20 @@ export const LAYOUT = {
   speed: 3.6,
   sprint: 6.0,
   start: { x: 0, z: 7.5, yaw: 0 },
+  // Walkable rectangles overlap slightly at doorways so the player can cross them.
   spaces: [
     { id: 'corridor', name: 'THE CORRIDOR', x0: -3, x1: 3, z0: -14, z1: 10 },
+    { id: 'archive', name: 'THE ARCHIVE', x0: -11, x1: -1.8, z0: -8, z1: 0 },
+    { id: 'lab', name: 'THE LAB', x0: 1.8, x1: 11, z0: -10, z1: -2 },
     { id: 'hall', name: 'THE HALL', x0: -9, x1: 9, z0: -26, z1: -12 },
   ],
   // Solid props you cannot walk through (x0,x1,z0,z1).
   blockers: [
     { x0: -1.6, x1: 1.6, z0: -19.6, z1: -18.2 }, // central table in the hall
+    { x0: -10.6, x1: -9.8, z0: -7.4, z1: -0.6 }, // archive shelving
+    { x0: -6.4, x1: -5.6, z0: -4.4, z1: -3.6 },  // archive artifact pedestal
+    { x0: 9.8, x1: 10.6, z0: -9.4, z1: -2.6 },   // lab server rack
+    { x0: 5.2, x1: 7.6, z0: -7.2, z1: -5.8 },    // lab console desk
   ],
 };
 
@@ -53,12 +60,48 @@ export const EXHIBITS = [
     accent: '#a6e3a1',
     glyph: 'bars',
     link: `${PORTFOLIO_URL}#skills`,
-    pos: [-2.94, 1.7, -8],
+    pos: [-2.94, 1.7, -10],
     rotY: Math.PI / 2,
   },
   {
-    id: 'background',
+    id: 'projects',
     no: '04',
+    title: 'PROJECTS',
+    subtitle: '30+ WEBSITES DELIVERED',
+    copy: 'Information, e-commerce and corporate sites for SME and government clients — scoping, timelines, budgets and handover across roughly ten concurrent projects.',
+    accent: '#7ee8fa',
+    glyph: 'archive',
+    link: `${PORTFOLIO_URL}#experience`,
+    pos: [-10.94, 1.7, -4],
+    rotY: Math.PI / 2,
+  },
+  {
+    id: 'reporting',
+    no: '05',
+    title: 'REPORTING',
+    subtitle: 'DATA & STATUS',
+    copy: 'Excel, Google Sheets, Tableau and Power BI; automated Asana workflows and AI-assisted summaries that keep stakeholders informed and delivery risks visible.',
+    accent: '#ffd166',
+    glyph: 'bars',
+    link: `${PORTFOLIO_URL}#skills`,
+    pos: [-7, 1.7, -7.94],
+    rotY: 0,
+  },
+  {
+    id: 'quality',
+    no: '06',
+    title: 'QUALITY',
+    subtitle: 'TEST. VERIFY. SHIP.',
+    copy: '20+ functional and design test cases per function, input-validation defect discovery, and issue tracking in Microsoft Azure DevOps.',
+    accent: '#ff6f91',
+    glyph: 'rings',
+    link: `${PORTFOLIO_URL}#skills`,
+    pos: [10.94, 1.7, -6],
+    rotY: -Math.PI / 2,
+  },
+  {
+    id: 'background',
+    no: '07',
     title: 'BACKGROUND',
     subtitle: 'WHERE IT BEGAN',
     copy: 'Bachelor of Computer Science (Software Engineering) with Honours, UNIMAS — First-Class Honours, CGPA 3.80, Dean’s List, Scrum Fundamentals Certified.',
@@ -70,7 +113,7 @@ export const EXHIBITS = [
   },
   {
     id: 'contact',
-    no: '05',
+    no: '08',
     title: 'CONTACT',
     subtitle: 'LET’S TALK',
     copy: 'Have something in mind? Reach me at kamilkf1120@gmail.com, or find me on LinkedIn and GitHub.',
@@ -82,7 +125,7 @@ export const EXHIBITS = [
   },
   {
     id: 'plain',
-    no: '06',
+    no: '09',
     title: 'PLAIN SITE',
     subtitle: 'THE ORIGINAL PORTFOLIO',
     copy: 'The full, fast, text-first portfolio lives outside this little building. Everything here links back to it.',

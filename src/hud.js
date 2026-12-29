@@ -12,7 +12,7 @@ export function createHud(controls) {
   const H = map.height;
 
   function toMap(x, z) {
-    return [((x + 10) / 20) * W, ((z + 27) / 38) * H];
+    return [((x + 12) / 24) * W, ((z + 27) / 38) * H];
   }
 
   function open(ex) {
@@ -84,9 +84,10 @@ export function createHud(controls) {
 
   function update() {
     const p = controls.position;
-    const space = LAYOUT.spaces.find(
-      (s) => p.x >= s.x0 && p.x <= s.x1 && p.z >= s.z0 && p.z <= s.z1
-    );
+    // Where walkable rectangles overlap at doorways, prefer the more specific room.
+    const space = LAYOUT.spaces
+      .filter((s) => p.x >= s.x0 && p.x <= s.x1 && p.z >= s.z0 && p.z <= s.z1)
+      .sort((a, b) => (a.x1 - a.x0) * (a.z1 - a.z0) - (b.x1 - b.x0) * (b.z1 - b.z0))[0];
     place.textContent = space ? space.name : 'THE FACILITY';
     const hov = controls.hovered;
     target.textContent = hov ? `${hov.no} / ${hov.title}` : '';

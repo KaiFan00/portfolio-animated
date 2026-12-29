@@ -95,6 +95,13 @@ function drawGlyph(g, kind, cx, cy, color) {
       }
       g.fillRect(-30, 22, 10, 10);
       break;
+    case 'archive':
+      for (let i = 0; i < 3; i++) {
+        const y = -30 + i * 22;
+        g.strokeRect(-36, y, 72, 18);
+        g.fillRect(-32, y + 6, 12 + i * 8, 6);
+      }
+      break;
     case 'door':
       g.strokeRect(-24, -34, 48, 68);
       g.fillRect(10, 0, 5, 5);
@@ -161,20 +168,20 @@ export function makeScreenTexture(exhibit) {
   return pixelTexture(c);
 }
 
-export function makeSignTexture(text) {
+export function makeSignTexture(text, accent = '#ff9c2b') {
   const W = 512;
   const H = 96;
   const c = canvas(W, H);
   const g = c.getContext('2d');
   g.fillStyle = '#14151b';
   g.fillRect(0, 0, W, H);
-  g.strokeStyle = '#ff9c2b';
+  g.strokeStyle = accent;
   g.lineWidth = 3;
   g.strokeRect(4, 4, W - 8, H - 8);
   g.fillStyle = '#f2f0e9';
-  g.font = 'bold 38px monospace';
+  g.font = 'bold 34px monospace';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText(text, W / 2, H / 2 + 2);
+  g.fillText(text, W / 2, H / 2 + 2, W - 32);
   return pixelTexture(c);
 }

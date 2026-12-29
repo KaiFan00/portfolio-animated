@@ -79,6 +79,7 @@ async function boot() {
       last = now;
       if (!document.hidden) {
         controls.update(dt);
+        world.update(dt);
         hud.update();
         world.renderer.render(world.scene, world.camera);
       }
@@ -87,6 +88,7 @@ async function boot() {
     requestAnimationFrame(frame);
 
     root.dataset.mode = 'game';
+    window.__pos = controls.position;
     window.dispatchEvent(new Event('world:ready'));
   } catch (err) {
     console.error('[portfolio-animated] 3D failed to start:', err);
