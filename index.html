@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-mode="loading" data-locked="false">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Liaw Kai Fan — a small 3D building you walk through to explore selected work, experience and toolkit." />
+    <meta name="theme-color" content="#0b0c10" />
+    <title>LIAW KAI FAN — Interactive Portfolio</title>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.js" } }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <div id="loading" aria-hidden="true">INITIALISING FACILITY…</div>
+
+    <header class="topbar">
+      <a class="brand" href="./">LIAW KAI FAN<span>.</span></a>
+      <span class="tag">INTERACTIVE PORTFOLIO / 2026</span>
+      <div class="top-actions">
+        <button type="button" id="audio" aria-pressed="false">AUDIO OFF</button>
+        <a href="?plain">PLAIN VIEW</a>
+        <a href="https://kaifan00.github.io/portfolio/" target="_blank" rel="noopener noreferrer">MAIN PORTFOLIO ↗</a>
+      </div>
+    </header>
+
+    <div id="crosshair" aria-hidden="true"><i></i></div>
+    <p id="target" aria-live="polite"></p>
+
+    <div id="hud">
+      <div class="hud-left">
+        <div class="place-label"><span class="dot"></span><span id="place">THE CORRIDOR</span></div>
+        <p class="hint">WASD / SCROLL TO WALK · DRAG OR CLICK TO LOOK · 1–6 TO INSPECT</p>
+      </div>
+      <div class="hud-right">
+        <canvas id="map" width="132" height="88" aria-hidden="true"></canvas>
+        <div class="touch-nav">
+          <button type="button" id="touch-back" aria-label="Walk backward">↓</button>
+          <button type="button" id="touch-forward" aria-label="Walk forward">↑</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+      <div class="panel-card">
+        <div class="panel-bar">
+          <span id="panel-no">EXHIBIT 01</span>
+          <button type="button" id="panel-close" aria-label="Close">✕</button>
+        </div>
+        <h2 id="panel-title"></h2>
+        <p id="panel-subtitle" class="panel-subtitle"></p>
+        <p id="panel-copy"></p>
+        <div class="panel-actions">
+          <a id="panel-link" href="#" target="_blank" rel="noopener noreferrer">OPEN IN PLAIN PORTFOLIO ↗</a>
+          <span>← → TO BROWSE · ESC TO CLOSE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shown when WebGL is unavailable, ?plain is set, or the 3D fails to start. -->
+    <section id="fallback" hidden>
+      <h1>LIAW KAI FAN<span>.</span></h1>
+      <p class="fallback-lead">This portfolio is a small 3D building you can walk through. The 3D couldn't start here, so here is what's inside:</p>
+      <ul id="fallback-list"></ul>
+      <a class="fallback-cta" href="https://kaifan00.github.io/portfolio/" target="_blank" rel="noopener noreferrer">VISIT THE PLAIN PORTFOLIO ↗</a>
+    </section>
+  </body>
+</html>

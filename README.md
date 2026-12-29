@@ -1,17 +1,34 @@
 # portfolio-animated
 
-An interactive, walkable 3D portfolio — a small world you explore instead of a plain page.
+An interactive, walkable 3D portfolio — a small building you explore instead of a plain page.
 
-This repo is the experimental sibling of [`portfolio`](https://github.com/KaiFan00/portfolio). The original stays a fast, dependency-free static site; this one is where we build the game-like experience inspired by [koigeorgi.com](https://koigeorgi.com/).
+This repo is the experimental sibling of [`KaiFan00/portfolio`](https://github.com/KaiFan00/portfolio). The original stays a fast, dependency-free static site; this one is where we build the game-like experience inspired by [koigeorgi.com](https://koigeorgi.com/).
 
-## What we're aiming for
+## What's here (Milestone 1)
 
-The 3D world is the **navigation layer**. The content is still ordinary web content embedded inside it:
+A working first-person prototype:
 
-- A first-person building you walk through (scroll / `↓` / WASD + mouse look).
-- Projects displayed on screens mounted in the walls; clicking one opens the real project page.
-- Several rooms (e.g. Work, Experiments, About) connected without a page load.
-- Ambient sound, an on-screen HUD (map, labels, hints), and small details that make it feel alive.
+- **Corridor + hall** built from low-poly boxes with a retro PS1-like look (pixelated procedural textures, fog, warm/cool point lights).
+- **Six exhibit screens** on the walls, each generated as a `CanvasTexture` from `src/data.js`.
+- **Movement**: WASD / arrow keys, Shift to sprint, scroll wheel to walk forward, pointer-lock mouse look (with drag-to-look fallback), simple collision and wall sliding.
+- **Inspection**: aim at a screen and click, or press `1`–`6`, to open a detail panel with a link to the matching section of the plain portfolio. `←`/`→` browse, `Esc` closes.
+- **HUD**: location label, crosshair/target, top-down minimap with player dot and facing, touch walk buttons on coarse pointers.
+- **Procedural Web Audio** room tone and UI blips (off by default, toggle in the top bar).
+- **Graceful fallback**: `?plain` or missing WebGL shows the same content as an accessible list.
+
+No build step, no npm install — Three.js r187 is vendored in `vendor/`, same as the original portfolio.
+
+## Run locally
+
+```bash
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000> (or `?plain` for the fallback view).
+
+## Deploy
+
+Pushes to `main` deploy via `.github/workflows/deploy.yml`. In the repo's **Settings → Pages**, set the source to **GitHub Actions**.
 
 ## Reference: how koigeorgi.com is built
 
@@ -19,38 +36,18 @@ From inspecting the live source:
 
 - **Three.js** is the only real dependency (vendored locally, loaded with an import map).
 - A **hand-written first-person controller** handles walking, collision, and camera — not a heavy engine.
-- The building is assembled in code from **simple boxes/planes** with a stylized retro/PS1 look (low-poly, nearest-neighbor textures, flat colors).
+- The building is assembled in code from **simple boxes/planes** with a stylized retro/PS1 look.
 - **Web Audio** provides ambience and interaction sounds.
 - A **Canvas 2D HUD** sits over the WebGL canvas; readable panels are plain DOM/CSS.
 - It **degrades gracefully**: a plain listing when WebGL is unavailable, plus a watchdog that redirects if the 3D never starts.
 
-Takeaway: this is closer to building a small game than adding an animation. We'll grow it in stages.
+## Next milestones
 
-## Roadmap
-
-1. **Scene** — Three.js scene, camera, renderer, floor + walls, retro texture style, render/resize loop.
-2. **Movement** — first-person camera with WASD + mouse look and scroll/`↓` to walk; simple collision and room bounds.
-3. **Content in the world** — project screens as textured planes; raycast click → DOM overlay → real project page.
-4. **World layout** — a few connected corridors/rooms with seamless room transitions.
-5. **Feel** — ambient sound, HUD (minimap, location label, hints, clock), menu on `Esc`.
-6. **Polish** — rotatable object viewer, easter eggs, dynamic tab title.
-7. **Robustness** — WebGL detection + plain fallback, performance, keyboard accessibility, reduced motion.
-
-## Local development
-
-Open decisions (to settle before the first build):
-
-- **Tooling:** Vite + npm Three.js (recommended for maintainability) vs. dependency-free vendored files like the original portfolio.
-- **Entry point:** 3D as the landing page with a "skip to plain portfolio" link, vs. a separate `/world` page alongside a normal homepage.
-- **Deployment:** GitHub Pages via GitHub Actions, same pattern as the original repo (Settings → Pages source must be **GitHub Actions**).
-
-Until tooling is chosen, a dependency-free preview can be served with:
-
-```bash
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
+1. More rooms / branching layout and seamless room transitions.
+2. Richer props, signage and environmental storytelling (the "small research facility" feel).
+3. Rotatable object viewer, achievements / easter eggs, dynamic tab title.
+4. Project-specific pages inside the world instead of linking out to the plain site.
+5. Accessibility and performance pass (reduced motion, keyboard-only tour, mobile polish).
 
 ## Relationship to the other repo
 
